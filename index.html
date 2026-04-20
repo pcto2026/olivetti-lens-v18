@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Olivetti Workspace Auditor v4</title>
+    <style>
+        body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #000; font-family: 'Inter', -apple-system, sans-serif; color: white; }
+        
+        video, canvas#capture { position: fixed; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+        canvas#capture { z-index: 2; display: none; }
+
+        /* HUD MINIMALE */
+        #mirino {
+            position: absolute; top: 30%; left: 50%; transform: translate(-50%, -50%);
+            width: 200px; height: 120px; border: 0.5px solid rgba(255,255,255,0.15); border-radius: 2px;
+            z-index: 5; pointer-events: none;
+        }
+        #scan-line {
+            position: fixed; width: 100%; height: 1px; background: rgba(255,255,255,0.4);
+            top: 0; left: 0; display: none; animation: scanFull 2s linear infinite; z-index: 6;
+        }
+
+        /* MARKER & REFERENCE IMAGES */
+        .marker { position: absolute; z-index: 100; display: none; }
+        .dot { 
+            width: 14px; height: 14px; background: white; border-radius: 50%; 
+            cursor: pointer; box-shadow: 0 0 15px rgba(255,255,255,0.8);
+        }
+        .line-connector { 
+            position: absolute; height: 0.5px; background: rgba(255,255,255,0.5); 
+            width: 25px; top: 7px; left: 14px; transform-origin: left; display: none;
+        }
+        .info-card { 
+            position: absolute; background: rgba(15,15,15,0.95); border: 0.5px solid rgba(255,255,255,0.3);
+            padding: 8px; width: 180px; font-size: 9px; line-height: 1.3;
+            top: -30px; left: 40px; display: none; backdrop-filter: blur(15px); border-radius: 4px;
+        }
+        .ref-img {
+            width: 100%; height: 60px; background-size: cover; background-position: center;
+            margin-top: 6px; border-radius: 2px;
